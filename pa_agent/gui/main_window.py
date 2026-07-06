@@ -548,7 +548,7 @@ class MainWindow(QMainWindow):
         self._batch_scan_btn = QPushButton("批量扫描")
         self._batch_scan_btn.setObjectName("primaryButton")
         self._batch_scan_btn.setMinimumWidth(90)
-        self._batch_scan_btn.setToolTip("A 股板块批量扫描：选择板块→排序条件→前 N 只股票，一次性 AI 分析并统计结果")
+        self._batch_scan_btn.setToolTip("多市场批量扫描：选市场(A股/美股/币圈/期货)→板块/排序→前/后N名，AI批量分析统计")
         self._batch_scan_btn.clicked.connect(self._on_batch_scan)
         ctrl_layout.addWidget(self._batch_scan_btn)
 
@@ -4178,7 +4178,7 @@ class MainWindow(QMainWindow):
             else:
                 self._batch_scan_btn.setEnabled(True)
                 self._batch_scan_btn.setToolTip(
-                    "A 股板块批量扫描：选择板块→排序条件→前 N 只股票，一次性 AI 分析并统计结果"
+                    "多市场批量扫描：选市场(A股/美股/币圈/期货)→板块/排序→前/后N名，AI批量分析统计"
                 )
         if hasattr(self, "_incremental_submit_btn"):
             self._incremental_submit_btn.setEnabled(can)

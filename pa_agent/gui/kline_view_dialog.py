@@ -21,7 +21,9 @@ from pa_agent.gui.widgets.candle_item import CandleItem
 _COLOR_UP = QColor(0, 208, 132)
 _COLOR_DOWN = QColor(255, 71, 87)
 
-_LATEST_N = 30  # number of candles to show in the chart
+# Show all candles that were passed in (up to the configured bar count).
+# The batch scan worker fetches settings.general.analysis_bar_count bars.
+_LATEST_N = 9999  # effectively unlimited; capped by what the worker fetches
 
 
 class KlineViewDialog(QDialog):
@@ -50,7 +52,7 @@ class KlineViewDialog(QDialog):
         layout.setSpacing(6)
 
         # Title
-        title = QLabel(f"{self._name} ({self._code}) — 最近{min(len(self._bars), _LATEST_N)}根K线")
+        title = QLabel(f"{self._name} ({self._code}) — 共 {len(self._bars)} 根K线")
         title.setStyleSheet("font-size: 16px; font-weight: bold; color: #e6edf3;")
         layout.addWidget(title)
 
@@ -83,7 +85,7 @@ class KlineViewDialog(QDialog):
         plot.setXRange(-0.5, len(bars_to_show) - 0.5)
 
         plot.getAxis("bottom").setTicks(
-            [(i, "") for i in range(len(bars_to_show))]
+            [[(i, "") for i in range(len(bars_to_show))]]
         )
 
         layout.addWidget(plot, stretch=1)

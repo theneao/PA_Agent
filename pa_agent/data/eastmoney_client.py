@@ -367,6 +367,13 @@ def _fetch_trends(params: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 _KLT_MAP = {
+    "1m": "1",
+    "5m": "5",
+    "15m": "15",
+    "30m": "30",
+    "1h": "60",
+    "2h": "60",
+    "4h": "60",
     "1d": "101",
     "1w": "102",
     "1M": "103",
@@ -555,12 +562,16 @@ def _parse_clist_rows(diff: list[Any]) -> list[dict[str, Any]]:
                 "name": str(item.get("f14", "") or code),
                 "price": _safe_float(item.get("f2")),
                 "pct_chg": _safe_float(item.get("f3")),
+                "change_amount": _safe_float(item.get("f4")),
                 "volume": _safe_float(item.get("f5")),
                 "amount": _safe_float(item.get("f6")),
+                "amplitude": _safe_float(item.get("f7")),
                 "turnover_pct": _safe_float(item.get("f8")),
+                "pe_ratio": _safe_float(item.get("f9")),
                 "volume_ratio": _safe_float(item.get("f10")),
                 "total_cap": _safe_float(item.get("f20")),
                 "float_cap": _safe_float(item.get("f21")),
+                "pb_ratio": _safe_float(item.get("f23")),
             }
         )
     return rows
@@ -944,6 +955,11 @@ SORT_CRITERIA_MAP: dict[str, tuple[str, bool, str]] = {
     "pct_chg_asc":   ("f3",  False, "跌幅"),
     "volume_ratio":  ("f10", True,  "量比"),
     "pe_ratio":      ("f9",  True,  "市盈率(动态)"),
+    "amount":        ("f6",  True,  "成交额"),
+    "turnover_pct":  ("f8",  True,  "换手率"),
+    "amplitude":     ("f7",  True,  "振幅"),
+    "pb_ratio":      ("f23", True,  "市净率"),
+    "change_amount": ("f4",  True,  "涨跌额"),
 }
 
 # Board list fields: code, name, price, pct_chg, chg_amount, volume, amount,
@@ -1036,8 +1052,9 @@ def fetch_board_top_stocks(
         sort_desc: ``True`` for descending, ``False`` for ascending.
 
     Returns:
-        List of dicts with keys: code, name, price, pct_chg, volume, amount,
-        turnover_pct, volume_ratio, total_cap, float_cap.
+        List of dicts with keys: code, name, price, pct_chg, change_amount,
+        volume, amount, amplitude, turnover_pct, pe_ratio, volume_ratio,
+        total_cap, float_cap, pb_ratio.
     """
     top_n = max(1, min(500, int(top_n)))
     board_code = board_code.strip().upper()
