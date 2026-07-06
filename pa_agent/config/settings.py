@@ -154,6 +154,15 @@ class PushPlusSettings(BaseModel):
     token: str = ""
 
 
+class TelegramSettings(BaseModel):
+    """Telegram Bot notification settings."""
+    model_config = ConfigDict(extra="ignore")
+
+    enabled: bool = False
+    bot_token: str = ""
+    chat_id: str = ""
+
+
 class Settings(BaseModel):
     """Root settings object persisted to config/settings.json."""
     model_config = ConfigDict(extra="ignore")
@@ -164,6 +173,7 @@ class Settings(BaseModel):
     validation: ValidationSettings = Field(default_factory=ValidationSettings)
     feishu: FeishuSettings = Field(default_factory=FeishuSettings)
     pushplus: PushPlusSettings = Field(default_factory=PushPlusSettings)
+    telegram: TelegramSettings = Field(default_factory=TelegramSettings)
     tushare: TushareSettings = Field(default_factory=TushareSettings)
 
 

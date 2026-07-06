@@ -42,6 +42,11 @@
 - AI 可结合 K 线快照回答追问
 - 对话历史持久化保存
 
+### 多通道消息通知
+- **飞书自定义机器人**：下单决策触发时推送交互卡片（含 K 线图）
+- **Telegram Bot**：下单决策触发时推送 HTML 消息
+- **PushPlus**：微信推送（可选，配置在 settings.json 的 pushplus 段）
+
 ### 经验库系统
 - 按周期位置（spike / channel / trading range / TR 等）检索历史案例
 - AI 分析时自动加载匹配的经验条目作为参考

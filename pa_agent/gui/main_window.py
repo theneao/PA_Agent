@@ -328,6 +328,11 @@ class MainWindow(QMainWindow):
         _feishu_action.triggered.connect(self._open_feishu_settings_dialog)
         menu_bar.addAction(_feishu_action)
 
+        # 2b. Telegram 通知设置
+        _telegram_action = QAction("Telegram 通知设置", self)
+        _telegram_action.triggered.connect(self._open_telegram_settings_dialog)
+        menu_bar.addAction(_telegram_action)
+
         # 3. 其他通用设置 — 点击直接弹对话框（无下拉）
         _general_action = QAction("其他通用设置", self)
         _general_action.triggered.connect(self._open_general_settings_dialog)
@@ -3887,6 +3892,18 @@ class MainWindow(QMainWindow):
                         timeframe=meta_timeframe,
                         settings=settings,
                     )
+
+                from pa_agent.notify.telegram_notifier import telegram_is_active
+                from pa_agent.notify.telegram_notifier import send_order_signal as send_telegram_order
+
+                if telegram_is_active(settings):
+                    send_telegram_order(
+                        decision_inner=inner,
+                        stage2_full=decision,
+                        symbol=meta_symbol,
+                        timeframe=meta_timeframe,
+                        settings=settings,
+                    )
             except Exception as exc:  # noqa: BLE001
                 logger.warning("下单信号通知失败（不影响主流程）: %s", exc)
 
@@ -4075,6 +4092,18 @@ class MainWindow(QMainWindow):
             settings = Settings()
 
         dlg = FeishuSettingsDialog(settings=settings, parent=self)
+        dlg.exec()
+
+    def _open_telegram_settings_dialog(self) -> None:
+        """打开 Telegram 通知设置对话框."""
+        from pa_agent.gui.telegram_settings_dialog import TelegramSettingsDialog
+        from pa_agent.config.settings import Settings
+
+        settings: Settings = self._ctx.settings  # type: ignore[assignment]
+        if settings is None:
+            settings = Settings()
+
+        dlg = TelegramSettingsDialog(settings=settings, parent=self)
         dlg.exec()
 
     def _open_general_settings_dialog(self) -> None:
