@@ -401,7 +401,16 @@ class BatchScanWorker(QThread):
                         fetch_n = self._bar_count + 10
                         bars = ds.latest_snapshot(fetch_n)
                         if bars is not None and len(bars) >= self._bar_count:
-                            return bars
+                            # Must have enough *closed* bars — build_analysis_frame
+                            # strips the forming bar at index 0, reducing avail_closed.
+                            closed_count = sum(1 for b in bars if b.closed)
+                            if closed_count >= self._bar_count:
+                                return bars
+                            logger.debug(
+                                "DataSource returned %d bars but only %d closed "
+                                "(need %d); falling through",
+                                len(bars), closed_count, self._bar_count,
+                            )
                     except Exception as exc:
                         logger.debug(
                             "DataSource fetch failed for %s (fmt=%s): %s",
