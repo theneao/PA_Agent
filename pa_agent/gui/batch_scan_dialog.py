@@ -415,7 +415,9 @@ class BatchScanDialog(QDialog):
                 name = b.get("name", code)
                 pct = b.get("pct_chg")
                 pct_str = f" ({pct:+.2f}%)" if pct is not None else ""
-                self._board_combo.addItem(f"{name}{pct_str}", code)
+                count = b.get("stock_count", 0)
+                count_str = f" [{count}只]" if count else ""
+                self._board_combo.addItem(f"{name}{count_str}{pct_str}", code)
             self._status_label.setText(
                 f"共 {len(boards)} 个板块, 已选择: {boards[0].get('name', '')}"
             )

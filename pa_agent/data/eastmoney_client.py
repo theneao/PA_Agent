@@ -965,7 +965,7 @@ SORT_CRITERIA_MAP: dict[str, tuple[str, bool, str]] = {
 # Board list fields: code, name, price, pct_chg, chg_amount, volume, amount,
 # turnover_pct, pe_ratio, volume_ratio, total_cap, float_cap
 _BOARD_LIST_FIELDS = (
-    "f12,f14,f2,f3,f4,f5,f6,f8,f9,f10,f20,f21"
+    "f12,f14,f2,f3,f4,f5,f6,f8,f9,f10,f18,f20,f21"
 )
 
 
@@ -1031,6 +1031,7 @@ def fetch_sector_boards(board_type: str = "industry") -> list[dict[str, Any]]:
             "total_cap": _safe_float(item.get("f20")),
             "pe_ratio": _safe_float(item.get("f9")),
             "turnover_pct": _safe_float(item.get("f8")),
+            "stock_count": int(_safe_float(item.get("f18"))) if item.get("f18") is not None else 0,
         })
     return rows
 
